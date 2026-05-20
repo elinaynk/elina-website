@@ -1,0 +1,375 @@
+/* ================================================================
+   FONTS
+   ================================================================ */
+
+/* Ambivalenti Tzar — full weight stack */
+@font-face {
+    font-family: 'Ambivalenti Tzar';
+    src: url('fonts/ambivalenti-tzar/ambivalenti-tzar-ultralight-aaa.otf') format('opentype');
+    font-weight: 200;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Ambivalenti Tzar';
+    src: url('fonts/ambivalenti-tzar/ambivalenti-tzar-thin-aaa.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Ambivalenti Tzar';
+    src: url('fonts/ambivalenti-tzar/ambivalenti-tzar-regular-aaa.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Ambivalenti Tzar';
+    src: url('fonts/ambivalenti-tzar/ambivalenti-tzar-medium-aaa.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Ambivalenti Tzar';
+    src: url('fonts/ambivalenti-tzar/ambivalenti-tzar-bold-aaa.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Ambivalenti Tzar';
+    src: url('fonts/ambivalenti-tzar/ambivalenti-tzar-ultrabold-aaa.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+/* VC David Light — welcome paragraph */
+@font-face {
+    font-family: 'VC David Light';
+    src: url('fonts/VC_david-Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+
+/* ================================================================
+   RESET & BASE
+   ================================================================ */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #F0E8D8;
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* ================================================================
+   PAGE WRAPPER — two-column layout (left + right)
+   Left  col: welcome text (top)  + big title (bottom)
+   Right col: author name  (top)  + bookshelf (bottom)
+   ================================================================ */
+
+.page {
+    display: flex;
+    flex-direction: row;
+    height: 100vh;
+    max-width: 1440px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+
+/* ================================================================
+   LEFT COLUMN
+   Both children are right-aligned (align-items: flex-end) so the
+   right edge of the paragraph always touches the "מ" of the title.
+   ================================================================ */
+
+.left-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;          /* right-aligns both children → shared right edge */
+    flex-shrink: 0;
+    padding: clamp(20px, 2.5vh, 36px) clamp(8px, 1vw, 18px) 0 clamp(6px, 0.6vw, 12px);
+}
+
+
+/* ================================================================
+   RIGHT COLUMN
+   ================================================================ */
+
+.right-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: visible;
+    padding: clamp(20px, 2.5vh, 36px) clamp(28px, 4vw, 60px) 0 0;
+}
+
+
+/* ================================================================
+   WELCOME TEXT  (top of left column)
+   Right-aligned to match the "מ" of the title below it.
+   ================================================================ */
+
+.welcome-text {
+    font-family: 'VC David Light', Georgia, 'David', serif;
+    font-size: clamp(13px, 1.3vw, 19px);
+    line-height: 1.9;
+    color: #1c1c1c;
+    direction: rtl;
+    text-align: right;
+}
+
+
+/* ================================================================
+   AUTHOR NAME  (top of right column)
+   ================================================================ */
+
+.author-name {
+    font-family: 'Ambivalenti Tzar', 'Frank Ruhl Libre', serif;
+    font-weight: 200;
+    font-size: clamp(22px, 3vw, 48px);
+    color: #1c1c1c;
+    direction: rtl;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-align: right;
+}
+
+
+/* ================================================================
+   PAGE TITLE  —  "מדף הספרים שלי"
+   Bottom of left column.  No padding-bottom → h1 bottom edge
+   sits flush with the shelf line on the right.
+   ================================================================ */
+
+.shelf-title {
+    flex-shrink: 0;
+}
+
+.shelf-title h1 {
+    font-family: 'Ambivalenti Tzar', 'Frank Ruhl Libre', serif;
+    font-weight: 200;
+    font-size: clamp(110px, 14vw, 210px);
+    line-height: 1;
+    color: #2C7575;
+    direction: rtl;
+    text-align: right;
+}
+
+
+/* ================================================================
+   SHELF SECTION  (books row + shelf line)
+   ================================================================ */
+
+.shelf-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: visible;
+    padding-left: clamp(10px, 2vw, 30px);
+}
+
+/* ── Books row ── */
+.books-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0;
+    overflow: visible;
+    padding-bottom: 0;
+}
+
+/* ── Shelf line ── */
+.shelf-line {
+    height: 3px;
+    background-color: #111111;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+
+/* ================================================================
+   BOOK IMAGES
+   ----------------------------------------------------------------
+   Reference PNG sizes (original px):
+     book_purple.png  174 × 514   transparent bottom:  7 px
+     book_orange.png   96 × 650   transparent bottom: 29 px
+     book_red.png     248 × 498   transparent bottom: 40 px
+     flower.png       296 × 679   transparent bottom: 11 px
+     book_blue.png     53 × 286   transparent bottom:  0 px  ← reference
+     book_teal.png    209 × 517   transparent bottom:  9 px
+
+   All heights are proportional to --base / 514, so one scale
+   factor covers every image.
+
+   SHELF FIX: each book's layout-box bottom is on the shelf line,
+   but the visible drawing ends above it (transparent padding).
+   translateY(offset) shifts the rendering DOWN so the ink bottom
+   aligns with the shelf line.
+   offset = transparent_px * (--base / 514)
+   ================================================================ */
+
+:root {
+    --base: clamp(340px, 64vh, 740px);
+}
+
+/* ── Per-book transparent-bottom offsets ── */
+#bk-purple { --bk-offset: calc(var(--base) *  7 / 514); }
+#bk-orange { --bk-offset: calc(var(--base) * 29 / 514); }
+#bk-red    { --bk-offset: calc(var(--base) * 40 / 514); }
+#bk-blue   { --bk-offset: 0px; }
+#bk-teal   { --bk-offset: calc(var(--base) *  9 / 514); }
+
+/* Shared book properties */
+.bk {
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+    transform-origin: bottom center;
+    margin-right: clamp(-10px, -0.7vw, -3px);
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.35s ease;
+}
+
+/* ── Per-image heights + transforms ──
+   Order: translateY(shelf-fix) → rotate → (hover adds scale)
+   translateY is outermost so it acts in parent/screen coordinates. */
+
+/* purple  514/514 = 1.000 */
+#bk-purple {
+    height: var(--base);
+    transform: translateY(var(--bk-offset)) rotate(-5deg);
+}
+
+/* orange  650/514 = 1.265 */
+#bk-orange {
+    height: calc(var(--base) * 650 / 514);
+    margin-left: clamp(-16px, -1.8vw, -7px);
+    transform: translateY(var(--bk-offset));
+}
+
+/* red  498/514 = 0.969 */
+#bk-red {
+    height: calc(var(--base) * 498 / 514);
+    transform: translateY(var(--bk-offset)) rotate(12.5deg);
+    margin-left: clamp(-28px, -2.8vw, -12px);
+}
+
+/* blue  286/514 = 0.557  — zero offset, reference book */
+#bk-blue {
+    height: calc(var(--base) * 286 / 514);
+    transform: rotate(-4deg);
+}
+
+/* teal  517/514 = 1.006 */
+#bk-teal {
+    height: calc(var(--base) * 517 / 514);
+    transform: translateY(var(--bk-offset)) rotate(10.5deg);
+    margin-left: clamp(-22px, -2.2vw, -10px);
+}
+
+/* flower  679/514 = 1.321  — transparent bottom: 11 px */
+.flower-asset {
+    width: auto;
+    display: block;
+    flex-shrink: 0;
+    margin-right: clamp(-10px, -0.7vw, -3px);
+    height: calc(var(--base) * 679 / 514);
+    transform: translateY(calc(var(--base) * 11 / 514));
+}
+
+
+/* ================================================================
+   HOVER EFFECTS
+   Lift each book up by 16 px, keeping the shelf offset so the
+   book smoothly rises from its correct resting position.
+   ================================================================ */
+
+#bk-purple:hover {
+    transform: translateY(calc(var(--bk-offset) - 16px)) rotate(-5deg) scale(1.04);
+    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.35));
+}
+#bk-orange:hover {
+    transform: translateY(calc(var(--bk-offset) - 16px)) scale(1.04);
+    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.35));
+}
+#bk-red:hover {
+    transform: translateY(calc(var(--bk-offset) - 16px)) rotate(12.5deg) scale(1.04);
+    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.35));
+}
+#bk-blue:hover {
+    transform: rotate(-4deg) translateY(-16px) scale(1.04);
+    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.35));
+}
+#bk-teal:hover {
+    transform: translateY(calc(var(--bk-offset) - 16px)) rotate(10.5deg) scale(1.04);
+    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.35));
+}
+
+
+/* ================================================================
+   RESPONSIVE  —  ≤ 1100 px
+   ================================================================ */
+
+@media (max-width: 1100px) {
+    :root { --base: clamp(180px, 38vh, 400px); }
+    .left-col  { padding: 18px 10px 0 18px; }
+    .right-col { padding: 18px 22px 0 0; }
+    .welcome-text   { font-size: 11.5px; line-height: 1.6; }
+    .shelf-title h1 { font-size: clamp(56px, 8vw, 100px); }
+}
+
+
+/* ================================================================
+   RESPONSIVE  —  ≤ 780 px  (tablet / small)
+   Stacked layout: title above shelf, scrolling allowed.
+   ================================================================ */
+
+@media (max-width: 780px) {
+    body  { height: auto; overflow: auto; }
+    .page {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        padding: 18px 16px 36px;
+        overflow: visible;
+    }
+
+    .left-col {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-shrink: 1;
+        width: 100%;
+        padding: 0 0 12px;
+    }
+    .welcome-text { font-size: 12px; line-height: 1.5; max-width: 60%; }
+    .shelf-title  { align-self: flex-end; }
+    .shelf-title h1 {
+        font-size: clamp(52px, 14vw, 84px);
+        text-align: center;
+    }
+
+    .right-col {
+        flex: none;
+        width: 100%;
+        padding: 0;
+        gap: 12px;
+    }
+    .author-name { font-size: 15px; text-align: left; }
+
+    .shelf-section { padding-left: 0; }
+    .books-row     { gap: 3px; justify-content: center; }
+
+    :root { --base: clamp(140px, 30vh, 280px); }
+}

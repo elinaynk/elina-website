@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדף הספרים שלי | אלינה ינקלביץ'</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page">
+
+    <!-- ── LEFT COLUMN: welcome text (top) + big title (bottom) ── -->
+    <div class="left-col">
+
+        <p class="welcome-text">
+            ברוכים הבאים למדף שלי.<br>
+            מוזמנים לצלול בין הספרים, לדפדף בין השורות,<br>
+            ולגלות את הסיפורים, העולמות והפרטים הקטנים<br>
+            שעושים את מי שאני. תרגישו בבית!
+        </p>
+
+        <div class="shelf-title">
+            <h1>מדף<br>הספרים<br>שלי</h1>
+        </div>
+
+    </div><!-- /.left-col -->
+
+    <!-- ── RIGHT COLUMN: author name (top) + bookshelf (bottom) ── -->
+    <div class="right-col">
+
+        <p class="author-name">אלינה ינקלביץ'</p>
+
+        <!-- Bookshelf: images + shelf line -->
+        <div class="shelf-section">
+
+            <div class="books-row">
+
+                <!-- 1. Purple book -->
+                <img src="images/book_purple.png"
+                     id="bk-purple" class="bk"
+                     alt="МОЯ СЕМЬЯ">
+
+                <!-- 2. Orange book -->
+                <img src="images/book_orange.png"
+                     id="bk-orange" class="bk"
+                     alt="המסע בדרום אמריקה">
+
+                <!-- 3. Red book — tilted right -->
+                <img src="images/book_red.png"
+                     id="bk-red" class="bk"
+                     alt="הקריאה מניעה פעולה">
+
+                <!-- 4. Flower vase -->
+                <img src="images/flower.png"
+                     class="flower-asset"
+                     alt="פרחים">
+
+                <!-- 5. Blue book — short, reference for shelf -->
+                <a href="https://www.instagram.com/byelina_1/" target="_blank" rel="noopener noreferrer">
+                    <img src="images/book_blue.png"
+                         id="bk-blue" class="bk"
+                         alt="אומנות שלי">
+                </a>
+                
+                <!-- 6. Teal book — tilted right -->
+                <img src="images/book_teal.png"
+                     id="bk-teal" class="bk"
+                     alt="מנגינות הלב">
+
+            </div><!-- /.books-row -->
+
+            <div class="shelf-line"></div>
+
+        </div><!-- /.shelf-section -->
+
+    </div><!-- /.right-col -->
+
+</div><!-- /.page -->
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const purpleBook = document.getElementById('bk-purple');
+    if (purpleBook) {
+      purpleBook.addEventListener('click', () => {
+        window.location.href = 'family.html';
+      });
+    }
+
+    const orangeBook = document.getElementById('bk-orange');
+    if (orangeBook) {
+      orangeBook.addEventListener('click', () => {
+        window.location.href = 'south_america.html';
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
